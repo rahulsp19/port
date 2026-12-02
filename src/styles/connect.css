@@ -1,0 +1,31 @@
+.connect-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.connect-button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 36px; padding: 0 12px; border: 1px solid var(--border); border-radius: 13.44px; background: var(--elevated); color: var(--ink); font-size: 12px; font-weight: 500; text-decoration: none; transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out); }
+.connect-icon { width: 14px; height: 14px; flex-shrink: 0; background: currentColor; mask-size: contain; mask-repeat: no-repeat; mask-position: center; }
+.connect-pending { color: var(--secondary); }
+.pending-label { font-family: var(--font-mono); font-size: 10px; color: var(--secondary); }
+.connect-note { color: var(--secondary); font-size: 12px; margin-top: 16px; }
+.portfolio-quote { padding: 50px 30px; text-align: center; border-bottom: 1px solid var(--grid); }
+.portfolio-quote > svg { margin: 0 auto 26px; color: var(--muted); }
+.portfolio-quote blockquote { font-size: 24px; font-weight: 600; font-style: italic; line-height: 1.4; color: var(--secondary); }
+.portfolio-quote figcaption { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 28px; font-size: 14px; font-weight: 600; text-transform: uppercase; color: var(--secondary); letter-spacing: .5px; }
+.portfolio-quote figcaption span { width: 32px; height: 1px; background: var(--border); }
+.site-footer { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 30px; border-bottom: 1px solid var(--grid); color: var(--secondary); font-family: var(--font-mono); font-size: 12px; }
+.footer-top { white-space: nowrap; color: var(--secondary); text-decoration: none; padding-block: 10px; }
+.footer-art .dither-band { height: 140px; }
+@media (hover: hover) and (pointer: fine) { a.connect-button:hover { background: var(--surface); border-color: var(--muted); }.footer-top:hover { color: var(--ink); } }
+@media (max-width: 600px) { .connect-button { min-height: 44px; }.portfolio-quote { padding: 40px 18px; }.portfolio-quote blockquote { font-size: 20px; }.site-footer { padding: 24px 18px; flex-direction: column; align-items: flex-start; gap: 8px; } }
+/* Fixed cables, separate LEDs, and warm illumination reaching the quote. */
+.portfolio-quote { position: relative; isolation: isolate; overflow: hidden; padding-top: 110px; padding-bottom: 50px; }
+.quote-lighting { position: absolute; top: 0; left: 0; width: 100%; pointer-events: none; z-index: -1; }
+.quote-light-strands { display: block; width: 100%; height: auto; }
+.quote-bulb-power { animation: quote-bulb-power 2s steps(1, end) infinite; }
+.portfolio-quote blockquote { color: var(--ink); text-shadow: none; }
+:root[data-theme='light'] .quote-lighting { display: none; }
+:root[data-theme='light'] .portfolio-quote { padding-top: 50px; }
+:root[data-theme='light'] .portfolio-quote blockquote { text-shadow: none; }
+@keyframes quote-bulb-power { 0%,100% { opacity: 1; } 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .quote-bulb-power { animation: none; opacity: .75; } }
+@media (max-width: 600px) { .portfolio-quote { padding-top: 80px; padding-bottom: 40px; }:root[data-theme='light'] .portfolio-quote { padding-top: 40px; } }
+
+
+

@@ -1,0 +1,37 @@
+.activity-top, .activity-bottom { display: flex; justify-content: space-between; flex-wrap: wrap; align-items: center; gap: 12px; color: var(--secondary); font-family: var(--font-mono); font-size: 11px; }.activity-top { margin-bottom: 20px; }.activity-top a { color: var(--ink); }.activity-scroll { overflow-x: auto; padding: 4px 0 10px; }.contribution-grid { display: grid; grid-auto-flow: column; grid-template-rows: repeat(7, 10px); grid-auto-columns: 10px; gap: 3px; width: max-content; }.contribution-cell { display: block; width: 10px; height: 10px; border-radius: 2px; background: var(--border); }.level-1 { background: #525252; }.level-2 { background: #737373; }.level-3 { background: #a3a3a3; }.level-4 { background: #e5e5e5; }:root[data-theme='light'] .level-1 { background: #bdbdbd; }:root[data-theme='light'] .level-2 { background: #888; }:root[data-theme='light'] .level-3 { background: #555; }:root[data-theme='light'] .level-4 { background: #222; }.activity-bottom { margin-top: 10px; }.activity-legend { display: flex; align-items: center; gap: 4px; }.activity-message { color: var(--secondary); font-size: 14px; padding: 18px 0; }.activity-message button { text-decoration: underline; min-height: 44px; }.music-section { max-width: 420px; margin: 0 auto; padding: 30px; }.music-label { color: var(--secondary); font-family: var(--font-mono); font-size: 11px; margin-bottom: 12px; }.music-section iframe { display: block; border: 0; border-radius: 12px; }.music-fallback { display: inline-block; color: var(--secondary); font-size: 11px; padding-top: 10px; }@media (max-width: 600px) { .music-section { padding: 24px 18px; } }
+
+.music-section { max-width: 388px; padding: 0 24px 26px; }
+.music-card { display: flex; align-items: center; gap: 14px; width: 100%; padding: 14px 16px; border: 1px solid var(--border); border-radius: 18px; background: var(--elevated); text-align: left; cursor: pointer; }
+.music-cover { width: 64px; height: 64px; flex-shrink: 0; border-radius: 50%; border: 5px solid var(--surface); object-fit: cover; }
+.music-copy { min-width: 0; display: grid; gap: 2px; }.music-eyebrow { display: flex; align-items: center; gap: 7px; font-family: var(--font-mono); font-size: 12px; color: var(--secondary); }.music-title { font-size: 16px; font-weight: 600; line-height: 1.3; color: var(--ink); }.music-artist { font-size: 12px; color: var(--secondary); }.spotify-mark { width: 24px; height: 24px; flex-shrink: 0; margin-left: auto; color: var(--muted); }.music-bars { display: flex; align-items: center; gap: 2px; height: 14px; }.music-bars i { width: 2px; height: 10px; background: var(--success); }.music-bars i:nth-child(2) { height: 14px; }.music-bars i:nth-child(3) { height: 7px; }.spotify-player { margin-top: 12px; }@media (max-width: 600px) { .music-section { padding: 0 18px 24px; }.music-card { gap: 10px; padding: 12px; } }
+
+.music-card { text-decoration: none; }
+.music-cover { animation: record-spin 12s linear infinite; }
+.music-bars i { height: 14px; transform-origin: center bottom; animation: equalizer-wave 900ms ease-in-out infinite; }
+.music-bars i:nth-child(2) { height: 14px; animation-delay: 150ms; }
+.music-bars i:nth-child(3) { height: 14px; animation-delay: 300ms; }
+@keyframes record-spin { to { transform: rotate(360deg); } }
+@keyframes equalizer-wave { 0%, 100% { transform: scaleY(.3); } 50% { transform: scaleY(1); } }
+@media (prefers-reduced-motion: reduce) { .music-cover, .music-bars i { animation: none; } }
+/* Contribution calendar aligned like the reference. */
+.github-content { padding: 26px 24px 30px; }
+.activity-top { justify-content: flex-end; margin-bottom: 20px; }
+.activity-top a { display: inline-flex; align-items: center; gap: 6px; color: var(--secondary); font-family: var(--font-sans); font-size: 11px; }
+.activity-scroll { padding: 0 0 4px; }
+.calendar-layout { display: grid; grid-template-columns: 31px max-content; grid-template-rows: 20px auto; width: max-content; }
+.calendar-months { grid-column: 2; display: grid; grid-template-columns: repeat(var(--weeks), 10px); column-gap: 3px; font-family: var(--font-sans); font-size: 11px; line-height: 16px; }
+.calendar-months span { overflow: visible; }
+.calendar-weekdays { grid-column: 1; grid-row: 2; display: grid; grid-template-rows: repeat(7, 10px); row-gap: 3px; font-size: 11px; line-height: 10px; padding-right: 7px; text-align: right; }
+.calendar-weekdays span:nth-child(1) { grid-row: 2; }.calendar-weekdays span:nth-child(2) { grid-row: 4; }.calendar-weekdays span:nth-child(3) { grid-row: 6; }
+.contribution-grid { grid-column: 2; grid-row: 2; }
+.contribution-cell { border-radius: 2px; }.level-0 { background: #3f3f3f; }.level-1 { background: #737373; }.level-2 { background: #a3a3a3; }.level-3 { background: #d4d4d4; }.level-4 { background: #f5f5f5; }
+:root[data-theme='light'] .level-0 { background: #ebebeb; }
+.activity-bottom { margin-top: 8px; padding-left: 31px; font-family: var(--font-sans); font-size: 11px; color: var(--ink); }
+@media (max-width: 600px) { .github-content { padding: 24px 18px; } }
+
+.activity-scroll { scrollbar-width: none; }
+.activity-scroll::-webkit-scrollbar { display: none; }
+
+button.contribution-cell { padding: 0; border: 0; cursor: pointer; appearance: none; }
+button.contribution-cell:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+@media (hover: hover) { button.contribution-cell:hover { outline: 1px solid var(--ink); outline-offset: 1px; } }

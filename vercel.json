@@ -1,0 +1,5 @@
+{
+  "rewrites": [
+    { "source": "/((?!assets/|resume\\.pdf$).*)", "destination": "/index.html" }
+  ]
+}

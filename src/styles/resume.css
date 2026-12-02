@@ -1,0 +1,74 @@
+.resume-open { overflow: hidden; }
+.resume-dialog { padding: 0; width: min(800px, calc(100% - 40px)); max-width: none; max-height: 90dvh; margin: auto; border: 1px solid var(--border); border-radius: 18px; background: var(--page); color: var(--ink); box-shadow: 0 28px 100px #0008; overflow: hidden; }
+.resume-dialog::backdrop { background: #0008; backdrop-filter: blur(7px); }
+.resume-panel { display: flex; flex-direction: column; height: 90dvh; max-height: 90dvh; }
+.resume-header { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px 24px; border-bottom: 1px solid var(--grid); background: var(--page); flex-shrink: 0; }
+.resume-heading { display: flex; align-items: center; gap: 12px; }
+.resume-heading > svg { padding: 10px; box-sizing: content-box; border: 1px solid var(--border); border-radius: 11px; background: var(--elevated); color: var(--secondary); }
+.resume-heading h2 { font-family: var(--font-heading); font-size: 20px; font-weight: 600; letter-spacing: -.5px; }
+.resume-heading p { font-family: var(--font-mono); font-size: 9px; letter-spacing: 1px; color: var(--secondary); margin-top: 3px; }
+.resume-header button { border: 1px solid var(--border); border-radius: 9px; background: var(--surface); width: 36px; height: 36px; flex-shrink: 0; }
+.resume-toolbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding: 12px 24px; border-bottom: 1px solid var(--grid); background: var(--surface); flex-shrink: 0; }
+.resume-toolbar > span { font-family: var(--font-mono); font-size: 10px; color: var(--secondary); }
+.resume-toolbar > div { display: flex; align-items: center; gap: 14px; }
+.resume-toolbar a { display: inline-flex; align-items: center; gap: 7px; font-size: 12px; text-decoration: none; }
+.resume-open-pdf { color: var(--secondary); padding-block: 8px; }
+.resume-download { padding: 8px 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--ink); color: var(--page); font-weight: 600; }
+.resume-paper-scroll { flex: 1; min-height: 0; overflow: auto; padding: 24px 36px; background-color: var(--surface); background-image: radial-gradient(var(--border) 1px, transparent 1px); background-size: 14px 14px; }
+.resume-paper-scroll img { display: block; width: 100%; height: auto; background: white; border-radius: 2px; box-shadow: 0 8px 28px #0004; }
+.resume-bottom { padding: 10px 24px; border-top: 1px solid var(--grid); background: var(--page); color: var(--secondary); font-family: var(--font-mono); font-size: 10px; flex-shrink: 0; }
+@media (max-width: 600px) { .resume-dialog { width: calc(100% - 16px); max-height: 94dvh; border-radius: 14px; }.resume-panel { height: 94dvh; max-height: 94dvh; }.resume-header { padding: 14px; }.resume-heading h2 { font-size: 17px; }.resume-heading > svg { padding: 8px; }.resume-toolbar { padding: 10px 14px; }.resume-toolbar a { min-height: 44px; }.resume-paper-scroll { padding: 16px 12px; }.resume-bottom { padding: 10px 14px; } }
+/* Editorial document viewer. */
+.resume-dialog { width: min(760px, calc(100% - 40px)); border-radius: 10px; }
+.resume-header { padding: 14px 20px; }
+.resume-heading { gap: 14px; }
+.resume-index { display: grid; place-items: center; width: 34px; height: 34px; border: 1px solid var(--border); font-family: var(--font-mono); font-size: 12px; color: var(--secondary); }
+.resume-heading h2 { font-size: 19px; font-weight: 500; letter-spacing: -.5px; line-height: 1.2; }
+.resume-heading p { font-size: 8px; letter-spacing: .8px; margin-top: 5px; }
+.resume-header button { border: 0; background: transparent; border-radius: 4px; }
+.resume-toolbar { padding: 9px 20px; background: var(--page); }
+.resume-download { border-radius: 5px; padding: 6px 10px; font-size: 11px; }
+.resume-open-pdf { font-size: 11px; }
+.resume-paper-scroll { padding: 24px 38px; background-image: none; background-color: var(--elevated); }
+.resume-paper-scroll img { border-radius: 0; box-shadow: 0 3px 16px #0003; }
+.resume-bottom { padding: 9px 20px; font-size: 9px; letter-spacing: .2px; }
+@media (max-width: 600px) { .resume-dialog { width: calc(100% - 16px); }.resume-header { padding: 12px 14px; }.resume-toolbar { padding: 8px 14px; }.resume-heading p { font-size: 7px; letter-spacing: .4px; }.resume-paper-scroll { padding: 16px 12px; }.resume-bottom { padding: 9px 14px; } }
+/* Minimal floating paper. */
+.resume-dialog { width: min(700px, calc(100% - 32px)); background: transparent; border: 0; border-radius: 0; box-shadow: none; overflow: visible; }
+.resume-panel { height: 90dvh; gap: 12px; }
+.resume-floating-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 10px 14px; border: 1px solid var(--border); border-radius: 12px; background: var(--page); box-shadow: 0 6px 24px #0003; flex-shrink: 0; }
+.resume-floating-toolbar h2 { font-family: var(--font-heading); font-size: 15px; font-weight: 500; line-height: 1.2; }
+.resume-floating-toolbar p { font-family: var(--font-mono); font-size: 9px; color: var(--secondary); margin-top: 3px; }
+.resume-floating-actions { display: flex; align-items: center; gap: 6px; }
+.resume-floating-actions a, .resume-floating-actions button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 36px; min-width: 36px; padding: 6px; border-radius: 7px; color: var(--ink); background: transparent; font-size: 11px; text-decoration: none; }
+.resume-floating-actions a:nth-child(2) { background: var(--elevated); padding-inline: 10px; }
+.resume-paper-scroll { padding: 0; background: transparent; border-radius: 3px; scrollbar-width: thin; }
+.resume-paper-scroll img { box-shadow: none; }
+@media (max-width: 600px) { .resume-dialog { width: calc(100% - 20px); }.resume-panel { height: 94dvh; gap: 10px; }.resume-floating-toolbar { padding: 8px 10px; }.resume-floating-actions a, .resume-floating-actions button { min-height: 44px; }.resume-floating-actions a span { display: none; }.resume-paper-scroll { padding: 0; } }
+/* Pixel terminal document frame. */
+.resume-dialog { width: min(740px, calc(100% - 32px)); background: var(--page); border: 1px solid var(--muted); border-radius: 0; outline: 3px solid var(--page); box-shadow: 7px 7px 0 var(--border), 0 20px 70px #0007; overflow: hidden; }
+.resume-panel { gap: 0; }
+.resume-floating-toolbar { padding: 12px 16px; border: 0; border-bottom: 1px solid var(--border); border-radius: 0; background: var(--surface); box-shadow: none; }
+.resume-floating-toolbar h2 { font-family: var(--font-mono); font-size: 14px; letter-spacing: -.3px; }
+.resume-floating-toolbar h2 span { color: var(--success); }
+.resume-floating-toolbar p { font-size: 8px; letter-spacing: .8px; margin-top: 5px; }
+.resume-floating-actions a, .resume-floating-actions button { border: 1px solid var(--border); border-radius: 0; font-family: var(--font-mono); background: var(--page); }
+.resume-floating-actions a:nth-child(2) { background: var(--elevated); }
+.resume-paper-scroll { border-radius: 0; padding: 20px; background-color: var(--surface); background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: 16px 16px; }
+.resume-paper-scroll img { outline: 1px solid var(--border); box-shadow: 4px 4px 0 var(--border); }
+@media (max-width: 600px) { .resume-dialog { width: calc(100% - 20px); }.resume-floating-toolbar { padding: 10px; }.resume-floating-toolbar h2 { font-size: 12px; }.resume-floating-toolbar p { font-size: 7px; letter-spacing: .3px; }.resume-paper-scroll { padding: 12px; }.resume-panel { gap: 0; } }
+/* Portfolio grid frame. */
+.resume-dialog { width: min(760px, calc(100% - 32px)); border: 1px solid var(--border); outline: none; border-radius: 0; background: var(--page); box-shadow: 0 20px 70px #0006; overflow: visible; }
+.resume-dialog::before, .resume-dialog::after { content: '+'; position: absolute; top: -13px; z-index: 1; font-family: var(--font-mono); font-size: 20px; color: var(--muted); line-height: 24px; pointer-events: none; }
+.resume-dialog::before { left: -7px; }.resume-dialog::after { right: -7px; }
+.resume-panel { overflow: hidden; }
+.resume-floating-toolbar { position: relative; padding: 18px 24px 34px; background: var(--page); border-bottom: 1px solid var(--grid); }
+.resume-floating-toolbar::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 16px; border-block: 1px solid var(--grid); background: repeating-linear-gradient(135deg, transparent 0 7px, var(--grid) 7px 8px); }
+.resume-floating-toolbar h2 { font-family: var(--font-heading); font-size: 24px; font-weight: 500; letter-spacing: -.6px; }
+.resume-floating-toolbar p { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0; color: var(--secondary); margin-top: 4px; }
+.resume-floating-actions { gap: 8px; }
+.resume-floating-actions a, .resume-floating-actions button { border-radius: 10px; background: var(--elevated); border: 1px solid var(--border); font-family: var(--font-sans); }
+.resume-floating-actions a:nth-child(2) { background: var(--elevated); }
+.resume-paper-scroll { background: var(--surface); padding: 24px 30px; border-inline: 1px solid var(--grid); margin-inline: 16px; }
+.resume-paper-scroll img { outline: none; box-shadow: 0 3px 14px #0003; }
+@media (max-width: 600px) { .resume-dialog { width: calc(100% - 20px); }.resume-floating-toolbar { padding: 14px 14px 30px; }.resume-floating-toolbar h2 { font-size: 20px; }.resume-paper-scroll { padding: 16px 10px; margin-inline: 8px; } }

@@ -1,0 +1,6 @@
+.wordmark { display: inline-flex; align-items: baseline; white-space: nowrap; font-family: var(--font-heading); font-weight: 900; font-size: 18px; letter-spacing: -0.45px; }
+.wordmark { gap: 0; padding-block: 8px; }
+.wordmark-name:lang(te) { font-family: 'Noto Sans Telugu', sans-serif; }
+.wordmark-name:lang(ta) { font-family: 'Noto Sans Tamil', sans-serif; }
+.wordmark-name:lang(kn) { font-family: 'Noto Sans Kannada', sans-serif; }
+.wordmark-name:lang(hi) { font-family: 'Noto Sans Devanagari', sans-serif; }

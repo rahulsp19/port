@@ -1,0 +1,82 @@
+@import 'tailwindcss';
+
+:root {
+  color-scheme: dark;
+  --page: #080808;
+  --surface: #101010;
+  --elevated: #171717;
+  --ink: #f5f5f5;
+  --secondary: #a3a3a3;
+  --muted: #737373;
+  --border: #262626;
+  --grid: #1c1c1c;
+  --accent: #3b82f6;
+  --success: #22c55e;
+  --content-width: 760px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  --page: #fafafa;
+  --surface: #f5f5f5;
+  --elevated: #ededed;
+  --ink: #171717;
+  --secondary: #525252;
+  --muted: #666666;
+  --border: #d4d4d4;
+  --grid: #e5e5e5;
+  --accent: #2563eb;
+  --success: #15803d;
+}
+
+@theme inline {
+  --font-sans: 'Geist Variable', Geist, system-ui, sans-serif;
+  --font-heading: 'Space Grotesk Variable', 'Space Grotesk', system-ui, sans-serif;
+  --font-content: 'Inter Variable', Inter, system-ui, sans-serif;
+  --font-description: 'Host Grotesk Variable', 'Host Grotesk', system-ui, sans-serif;
+  --font-mono: 'Geist Mono Variable', 'Geist Mono', ui-monospace, monospace;
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-elevated: var(--elevated);
+  --color-ink: var(--ink);
+  --color-secondary: var(--secondary);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-grid: var(--grid);
+  --color-accent: var(--accent);
+  --color-success: var(--success);
+}
+
+@layer base {
+  html { background: var(--page); color: var(--ink); }
+  body { margin: 0; min-width: 320px; font-family: var(--font-sans); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  button, input { font: inherit; }
+  h1, h2 { font-family: var(--font-heading); }
+  h3 { font-family: var(--font-content); }
+  nav { font-family: var(--font-mono); }
+  button, a { -webkit-tap-highlight-color: transparent; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+  ::selection { background: var(--accent); color: #fff; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+
+@layer base {
+  button, summary, .connect-button { touch-action: manipulation; }
+  button { user-select: none; }
+  #main-content { scroll-margin-top: 80px; }
+  #main-content:focus:not(:focus-visible) { outline: none; }
+}
+@media (pointer: coarse) { .project-details summary { min-height: 44px; display: flex; align-items: center; }.category-filters button { min-height: 44px; } }
